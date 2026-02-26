@@ -10,11 +10,13 @@
 ---
 
 ### Enunciado Asignado:
-**9. Inmobiliaria Zona -> Propiedades:**
+**9. Inmobiliaria Zona:**
 Crear entidad Propiedad (Tabla Hija) que dependa de Zona (Tabla Padre) con los siguientes atributos:
+* **id:** (Primary Key)
 * **direccion:** string (required)
 * **precio_alquiler:** numeric
 * **habitaciones:** integer (min:1)
+* **zona_id:** (Foreign Key)
 
 ---
 
@@ -43,7 +45,7 @@ Sigue estos pasos para levantar el proyecto en tu entorno local:
         ```bash
         cp .env.example .env
         ```
-    * Abre el archivo `.env` y configura tu base de datos (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
+    * Abre el archivo `.env` y configura tu base de datos (`DB_DATABASE`).
 
 5.  **Generar la clave de la aplicación:**
     ```bash
@@ -51,7 +53,6 @@ Sigue estos pasos para levantar el proyecto en tu entorno local:
     ```
 
 6.  **Ejecutar migraciones (Crear tablas en la BD):**
-    *Nota: Se crearán las tablas 'zonas' (padre) y 'propiedades' (hija).*
     ```bash
     php artisan migrate
     ```
@@ -64,4 +65,10 @@ Sigue estos pasos para levantar el proyecto en tu entorno local:
 El sistema estará disponible en: `http://127.0.0.1:8000/propiedades`
 
 ---
-**Nota:** Este proyecto implementa el patrón MVC, Eloquent ORM para la persistencia de datos y validaciones robustas en los formularios según los requerimientos de la Fase III.
+
+
+### Especificaciones del Sistema
+* **Patrón MVC:** Implementación de rutas de recursos para el CRUD de propiedades.
+* **Eloquent ORM:** Relación `belongsTo` definida en el Modelo Propiedad.
+* **Validación:** Reglas aplicadas en el controlador para garantizar la integridad de los datos de alquiler.
+* **Seguridad:** Protección de rutas y formularios mediante directivas `@csrf`.
